@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple E-Commerce Website</title>
+
+<style>
+
+/* GENERAL STYLES */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* NAVBAR */
+
+nav{
+background:#222;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 50px;
+}
+
+nav h1{
+font-size:24px;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+}
+
+nav ul li{
+margin-left:20px;
+cursor:pointer;
+}
+
+nav ul li:hover{
+color:#ff9800;
+}
+
+/* HERO SECTION */
+
+.hero{
+background:url("https://images.unsplash.com/photo-1607082350899-7e105aa886ae");
+background-size:cover;
+background-position:center;
+height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+}
+
+.hero h2{
+font-size:40px;
+background:rgba(0,0,0,0.6);
+padding:10px 20px;
+}
+
+/* PRODUCTS SECTION */
+
+.container{
+padding:40px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:8px;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:5px;
+}
+
+.price{
+color:#ff5722;
+font-size:18px;
+margin:10px 0;
+}
+
+button{
+background:#ff9800;
+border:none;
+padding:10px 15px;
+color:white;
+cursor:pointer;
+border-radius:4px;
+}
+
+button:hover{
+background:#e68900;
+}
+
+/* CART SECTION */
+
+.cart{
+margin-top:40px;
+background:white;
+padding:20px;
+border-radius:8px;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+border-bottom:1px solid #ddd;
+padding-bottom:5px;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:40px;
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+}
+
+.hero h2{
+font-size:28px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<h1>MyShop</h1>
+<ul>
+<li onclick="scrollToSection('home')">Home</li>
+<li onclick="scrollToSection('products')">Products</li>
+<li onclick="scrollToSection('cart')">Cart (<span id="cart-count">0</span>)</li>
+<li onclick="scrollToSection('contact')">Contact</li>
+</ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<h2>Welcome to My E-Commerce Store</h2>
+</section>
+
+<!-- PRODUCTS -->
+
+<div class="container" id="products">
+
+<h2>Products</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+<h3>Smartphone</h3>
+<p class="price">$300</p>
+<p>High performance smartphone.</p>
+<button onclick="addToCart('Smartphone',300)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>Laptop</h3>
+<p class="price">$900</p>
+<p>Powerful laptop for work.</p>
+<button onclick="addToCart('Laptop',900)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518441902117-49d23e8b6a4e">
+<h3>Headphones</h3>
+<p class="price">$120</p>
+<p>Noise cancelling headphones.</p>
+<button onclick="addToCart('Headphones',120)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516570161787-2fd917215a3d">
+<h3>Smart Watch</h3>
+<p class="price">$150</p>
+<p>Track your fitness easily.</p>
+<button onclick="addToCart('Smart Watch',150)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad">
+<h3>Camera</h3>
+<p class="price">$500</p>
+<p>Capture beautiful photos.</p>
+<button onclick="addToCart('Camera',500)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1580910051074-3eb694886505">
+<h3>Gaming Mouse</h3>
+<p class="price">$60</p>
+<p>Precision gaming mouse.</p>
+<button onclick="addToCart('Gaming Mouse',60)">Add to Cart</button>
+</div>
+
+</div>
+</div>
+
+<!-- CART -->
+
+<div class="container cart" id="cart">
+
+<h2>Your Cart</h2>
+
+<div id="cart-items"></div>
+
+<h3>Total: $<span id="total">0</span></h3>
+
+</div>
+
+<!-- CONTACT -->
+
+<div class="container" id="contact">
+
+<h2>Contact Us</h2>
+<p>Email: support@myshop.com</p>
+<p>Phone: +91 9876543210</p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+<p>© 2026 MyShop E-Commerce Website</p>
+</footer>
+
+<script>
+
+/* CART DATA */
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+/* ADD TO CART */
+
+function addToCart(name,price){
+
+let product = cart.find(item => item.name === name)
+
+if(product){
+product.quantity += 1
+}
+else{
+cart.push({name,price,quantity:1})
+}
+
+localStorage.setItem("cart",JSON.stringify(cart))
+
+updateCart()
+
+}
+
+/* UPDATE CART */
+
+function updateCart(){
+
+let cartItems = document.getElementById("cart-items")
+
+cartItems.innerHTML = ""
+
+let total = 0
+let count = 0
+
+cart.forEach((item,index)=>{
+
+total += item.price * item.quantity
+count += item.quantity
+
+cartItems.innerHTML += `
+<div class="cart-item">
+${item.name} x ${item.quantity} - $${item.price * item.quantity}
+<button onclick="removeItem(${index})">Remove</button>
+</div>
+`
+
+})
+
+document.getElementById("total").innerText = total
+document.getElementById("cart-count").innerText = count
+
+localStorage.setItem("cart",JSON.stringify(cart))
+
+}
+
+/* REMOVE ITEM */
+
+function removeItem(index){
+
+cart.splice(index,1)
+
+updateCart()
+
+}
+
+/* NAVIGATION SCROLL */
+
+function scrollToSection(id){
+
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+})
+
+}
+
+/* LOAD CART */
+
+updateCart()
+
+</script>
+
+</body>
+</html>
